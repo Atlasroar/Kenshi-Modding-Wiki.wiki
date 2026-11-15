@@ -515,6 +515,35 @@ their recorded original SHA-256 hashes, all 21 guides are searchable, and the
 live Credits page retains the text license and every original screenshot link.
 No outbound website links appear in the new guides.
 
+## Follow-up: restore screenshots on the existing complete-guide URL
+
+The first screenshot release restored images on the four new task-based guides,
+but left the existing complete-guide page with its original placeholders.
+The compatibility correction preserves that published URL and its original
+text while reusing all 30 approved Wiki screenshots. It replaces 29 original
+image positions and adds the source's Steam-upload subsection and screenshot.
+Credits and the complete guide directory now describe both sets of pages.
+
+Four legacy illustrations are absent from the supplied article: the
+deprecated-fields/Izumi comparison, ToDo list, artifacts list, and artifact
+spawn locations. Their original markers (indices 5-8) remain visible.
+The original 46-position audit and imported source fingerprints are unchanged;
+approved reuse is recorded separately in `restoredImages` and `additionalImages`.
+
+`npm run format`, `npm run check`, `npm run build`, `npm run test:site`, and
+`git diff --check` passed. All twelve site checks pass, including a regression
+for the exact complete-guide route. Browser review at 375px and 1440px in both
+themes confirmed all 30 images loaded and article content remained within
+its width, with exactly one current navigation item.
+
+Released through [PR #5](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/5),
+merge commit `2a1ae8cb5e6e3a4203ac490f8e59ad03289de69d`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43767796859)
+succeeded. The exact
+[complete-guide URL](https://atlasroar.github.io/Kenshi-Modding-Wiki/modding/fcs/complete-guide)
+returns HTTP 200 with 30 screenshots, each matching its recorded original
+SHA-256 hash, four remaining placeholders, and no outbound website links.
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)

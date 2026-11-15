@@ -74,6 +74,12 @@ Record restored media under the source's `adaptations` entry in
 local asset, descriptive alt text, dimensions, and hashes. Preserve the initial
 collection's historical fingerprints and placeholder audit.
 
+When restoring an originally imported guide, keep its `imagePlaceholders` audit
+unchanged. Declare each replacement in `restoredImages` using its original
+`index` and approved `sourceFile`. Declare source screenshots added outside that
+original audit in `additionalImages`. Reuse the source's existing media records
+and local files rather than duplicating assets.
+
 Download original files rather than CDN-negotiated WebP versions or thumbnails,
 and verify the source hash. A recorded uploader is not necessarily the original
 image creator; use file/history links and label contributor roles accurately.
