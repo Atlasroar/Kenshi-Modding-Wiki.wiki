@@ -578,6 +578,51 @@ image hashes, all 17 error types, four legacy placeholders, and no outbound
 website links. All four retired URLs, including their `.html` forms, return
 HTTP 404 without redirects and are absent from search.
 
+## Follow-up: simplify Credits and remove misplaced files
+
+The owner approved a partial update while the two supplied Steam guides could
+not be retrieved, then approved publication separately. No new dialogue guide
+was created from unverified source material.
+
+Credits now uses short descriptions of information used, direct recorded source
+links, and backlinks to the relevant guide pages instead of contributor and
+per-image tables. Required Kenshi Wiki attribution/history, CC BY-SA 3.0 license
+scope, and screenshot reuse permission remain. Detailed original file links,
+uploader roles, dimensions, permissions, and hashes remain in the linked import
+record. Older notes without a recorded public source URL are identified
+explicitly; no URLs are guessed.
+
+Tech Overhaul Notes and Fast Healing Beds were deleted without redirects as
+misplaced files. Their active navigation and directory links were removed.
+Separate `retiredGuides` entries preserve the distinction between the historical
+17-guide import audit and the 15 remaining published guides. All original guide
+records and FCS adaptation/media records remain unchanged.
+
+`npm run format`, `npm run check`, `npm run build`, `npm run test:site`,
+`npx prettier scripts/site.test.mjs --check`, and `git diff --check` passed.
+All twelve site checks pass; 122 files are emitted from 30 Markdown inputs.
+Browser review of Credits and the FCS guide at 375px/1440px in light/dark
+confirmed no article overflow, one current navigation item, no Credits tables,
+and all 30 FCS images loaded.
+
+Released through [PR #7](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/7),
+merge commit `44c753a04fd63d2ee5815228a350e3023cb1b338`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43774418039)
+succeeded. Live Credits returns HTTP 200 with no tables and backlinks to all
+15 active guides. License and provenance links remain accessible. Both removed
+URLs, including their `.html` forms, return HTTP 404 without redirects and are
+absent from search. The FCS guide retains all 17 error types and all 30 images,
+each verified against its original SHA-256 hash.
+
+### Pending dialogue source material
+
+The requested dialogue guide is awaiting complete text from
+[Kenshi Modding 101: FCS and Dialogue](https://steamcommunity.com/sharedfiles/filedetails/?id=1444279946)
+and [Simple Dialogue Modding Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=804686889).
+Web fetch, local HTTP retrieval, and browser access failed. Local Wiki notes
+reference these guides but are not complete copies. Pasted or uploaded source
+text is needed before source-specific coverage can be verified.
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)
