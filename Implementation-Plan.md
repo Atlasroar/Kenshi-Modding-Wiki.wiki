@@ -544,6 +544,40 @@ succeeded. The exact
 returns HTTP 200 with 30 screenshots, each matching its recorded original
 SHA-256 hash, four remaining placeholders, and no outbound website links.
 
+## Follow-up: consolidate FCS into one guide
+
+The owner approved consolidating the four task pages into the existing
+complete guide, removing the introductory learning-path/Sources block, and
+deleting the separate pages without redirects. Publication was approved
+separately after local verification. The owner also requested an ask-first
+workflow for this repository: confirm proposed changes and publication before
+proceeding.
+
+Before deletion, the four pages were compared with the complete guide.
+The full accessible Steam-upload checklist, copyable search examples,
+selection/dependency warnings, and color-key distinction were incorporated.
+All core workflows, 30 original screenshots, and 17 documented error types
+remain on the single guide. The original 17-guide provenance records,
+source fingerprint, screenshot permissions, immutable media metadata, and
+46-position image audit are unchanged. Media destinations and positions now
+identify the complete guide; Credits retains the source and license scope.
+
+`npm run format`, `npm run check`, `npm run build`, `npm run test:site`, and
+`git diff --check` passed. All twelve site checks pass; 125 files are emitted
+from 32 published Markdown inputs. Browser review at 375px and 1440px in
+light/dark confirmed all images loaded, all 17 error rows rendered, no
+article overflow, and exactly one current navigation item.
+
+Released through [PR #6](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/6),
+merge commit `5d5f3dd3af01a491786787c3e70be792b1f97fe0`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43769082672)
+succeeded. The exact
+[complete-guide URL](https://atlasroar.github.io/Kenshi-Modding-Wiki/modding/fcs/complete-guide)
+returns HTTP 200 with the consolidated instructions, all 30 verified original
+image hashes, all 17 error types, four legacy placeholders, and no outbound
+website links. All four retired URLs, including their `.html` forms, return
+HTTP 404 without redirects and are absent from search.
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)
