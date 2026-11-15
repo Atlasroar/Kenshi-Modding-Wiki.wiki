@@ -452,7 +452,7 @@ The first newly supplied source is Kenshi Wiki's **Using the FCS**, revision
 **92817**. Its text snapshot is fingerprinted in the import manifest, separately
 from the unchanged 17 original source fingerprints.
 
-Prepared, not yet published:
+Initial preparation, before image permission was confirmed:
 
 - Four task-based FCS pages: interface/launch, searches/bulk editing, mod
   management, and error checking. All source sections are covered, including the
@@ -470,7 +470,7 @@ Prepared, not yet published:
   overflow and exactly one current navigation item. The prepared build has 36
   published Markdown files; this is not the current deployed artifact.
 
-Remaining steps:
+Remaining steps at that stage:
 
 1. Establish screenshot-specific reuse permission or a documented image license.
    Image acquisition/publication remains blocked; text preparation is complete.
@@ -479,6 +479,41 @@ Remaining steps:
    and regression checks without discarding the historical import evidence.
 3. Review the completed guide batch, release it through the normal PR/Pages
    workflow, and verify its actual public navigation, search, credits, and media.
+
+### Permission-confirmed FCS screenshot restoration
+
+On 2026-11-15, the owner explicitly confirmed permission from the Kenshi Wiki
+team to reuse the screenshots. All 30 source images are now restored in the
+four focused FCS guides, with descriptive alt text and local asset paths.
+Original file pages and uploader roles are listed on Credits; the import
+manifest records permission, source SHA-1, downloaded SHA-256, dimensions, and
+the source-to-guide mapping. No original image contents were altered.
+
+The CDN negotiates WebP even for `.PNG` source URLs. The import requests
+`format=original` and checks PNG dimensions and the original source hash.
+Root-relative Markdown asset paths match Quartz's existing absolute-link
+resolution and preserve the GitHub Pages repository subpath.
+
+Cattrina's annotated Steam-upload screenshot also contributes an accessible
+text checklist, including the source's square JPEG thumbnail guidance, version
+updates, dependency checks, and initial private visibility recommendation.
+These are source recommendations, not claims of independently tested behavior.
+
+All eleven production site checks pass, including verification of every restored
+image's original bytes and source credit. The build emits 129 files from 36
+published Markdown inputs. The 17 original guide URLs and fingerprints,
+46 initial migration markers, and eight unavailable-reference notices remain
+unchanged. Browser review covered all four guides and Credits at 375px and
+1440px in both themes: every image loaded, there was no document/article
+overflow, and each page had exactly one current navigation link.
+
+Released through [PR #4](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/4),
+merge commit `6caaa9405428e7007f35e53338056891547b4a6e`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43766126075)
+succeeded. All four live guides return HTTP 200, all 30 public image files match
+their recorded original SHA-256 hashes, all 21 guides are searchable, and the
+live Credits page retains the text license and every original screenshot link.
+No outbound website links appear in the new guides.
 
 ## References
 

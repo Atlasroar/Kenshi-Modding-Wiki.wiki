@@ -64,6 +64,20 @@ Do not link directly to a drive on your computer. An attachment must be reviewed
 copied into the repository, and referenced using its published relative path.
 Do not assume that a screenshot URL with an expiry parameter will keep working.
 
+For approved images, use content-root-relative Markdown paths such as
+`![FCS object view](assets/fcs/object-view.png)`. The configured
+`markdownLinkResolution: absolute` generates the appropriate nested-page URL.
+Do not prepend `../../` or a site-root slash to these source paths.
+
+Record restored media under the source's `adaptations` entry in
+`docs/modding-imports.json`: original file page, source URL, permission basis,
+local asset, descriptive alt text, dimensions, and hashes. Preserve the initial
+collection's historical fingerprints and placeholder audit.
+
+Download original files rather than CDN-negotiated WebP versions or thumbnails,
+and verify the source hash. A recorded uploader is not necessarily the original
+image creator; use file/history links and label contributor roles accurately.
+
 For the first 17-guide import, the owner requested visible image placeholders.
 Keep each marker at the original image location until an approved replacement
 is available. A **reference page not imported** notice records an out-of-batch
