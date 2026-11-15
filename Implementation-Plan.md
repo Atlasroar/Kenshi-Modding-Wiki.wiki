@@ -438,6 +438,48 @@ active section, mobile behavior, and lack of horizontal overflow were checked at
 The public website now uses the guide-only layout, with retired maintainer URLs
 redirecting to this Wiki. The Wiki remains independently published.
 
+### Credits release and first supplied guide
+
+Credits and the internal-only linking rule are published through
+[PR #3](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/3), release commit
+`8bab451923d4f8e2a4f485846e6af2a7598e3367`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43750461532)
+succeeded. Live Credits contains attribution for all 17 original guides; the
+homepage and FCS guide have no external website links. Original source URLs and
+the website-maintainer links remain available on Credits.
+
+The first newly supplied source is Kenshi Wiki's **Using the FCS**, revision
+**92817**. Its text snapshot is fingerprinted in the import manifest, separately
+from the unchanged 17 original source fingerprints.
+
+Prepared, not yet published:
+
+- Four task-based FCS pages: interface/launch, searches/bulk editing, mod
+  management, and error checking. All source sections are covered, including the
+  17 documented error types, without replacing the existing complete-guide URL.
+- Source/history attribution, Cattrina's Steam-upload contribution, recommended
+  Shidan/Boron/Canin references, CC BY-SA 3.0 text terms, and adaptation changes
+  recorded on Credits. Guide pages link internally.
+- Thirty named source-image positions retained as placeholders. Fandom's
+  licensing guidance excludes automatic image coverage, Kenshi Wiki's Copyrights
+  page specifies text, and these screenshot file descriptions contain no separate
+  image license. The generic footer is not recorded as a verified screenshot
+  license.
+- Production type/format checks, build, and all eleven site checks pass.
+  All four new pages fit 375px and 1440px in both themes, with no document/article
+  overflow and exactly one current navigation item. The prepared build has 36
+  published Markdown files; this is not the current deployed artifact.
+
+Remaining steps:
+
+1. Establish screenshot-specific reuse permission or a documented image license.
+   Image acquisition/publication remains blocked; text preparation is complete.
+2. If reuse is established, inspect and restore each source image with meaningful
+   alt text and local asset paths, retain provenance, and update the image audit
+   and regression checks without discarding the historical import evidence.
+3. Review the completed guide batch, release it through the normal PR/Pages
+   workflow, and verify its actual public navigation, search, credits, and media.
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)
