@@ -614,14 +614,55 @@ URLs, including their `.html` forms, return HTTP 404 without redirects and are
 absent from search. The FCS guide retains all 17 error types and all 30 images,
 each verified against its original SHA-256 hash.
 
-### Pending dialogue source material
+### Dialogue source material (resolved)
 
-The requested dialogue guide is awaiting complete text from
+The requested dialogue guide originally awaited complete text from
 [Kenshi Modding 101: FCS and Dialogue](https://steamcommunity.com/sharedfiles/filedetails/?id=1444279946)
 and [Simple Dialogue Modding Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=804686889).
 Web fetch, local HTTP retrieval, and browser access failed. Local Wiki notes
 reference these guides but are not complete copies. Pasted or uploaded source
-text is needed before source-specific coverage can be verified.
+text was needed before source-specific coverage could be verified. The owner
+subsequently supplied saved webpages and resource folders, approved the combined
+guide and screenshot republication, reviewed the local preview, requested the
+three-person conversation consolidation, and approved publication.
+
+## Follow-up: publish the combined dialogue guide
+
+Released through [PR #8](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/8),
+merge commit `b2794ee61112664828faab342fdd89bcd1d60814`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43777356779)
+succeeded for that exact merge commit.
+
+[Creating Dialogue in the FCS](https://atlasroar.github.io/Kenshi-Modding-Wiki/modding/dialogue/creating-dialogue)
+combines the two supplied Steam tutorials into original explanations of
+packages/events, NPC/player trees, word swaps, conditions/effects, assignment,
+and testing. Ten relevant original screenshots were copied with owner-confirmed
+republication permission and recorded hashes/dimensions. Only public guide
+content was read offline; saved HTML, account/header data, scripts, styles,
+decorative images, and unrelated media were not published. No reuse license was
+invented for the Steam sources.
+
+The complete Three Person Conversations with Player guidance is now an ending
+section, retaining host restrictions, alternating player input, specific
+interjector checks, host-effect behavior, the missing-interjector warning, its
+flow-chart placeholder, and its unavailable-reference notice. The standalone
+page was removed without redirects. Navigation and concise Credits backlinks
+point to the combined guide; condition/effect and dialogue-search pages remain.
+All 17 original import records, 46 audited source image positions, eight
+unavailable-reference notices, and FCS media provenance are preserved.
+
+`npm run check`, `npm run build`, `npm run test:site`, and `git diff --check`
+passed. All thirteen site checks pass; 132 files are emitted from 30 Markdown
+inputs. The guide was reviewed at 375px/1440px in light/dark with all ten images
+decoded, no document/article overflow, and one current navigation item.
+Current game behavior has not been independently retested.
+
+Live verification confirmed HTTP 200 for the new guide, the ending section and
+its retained notices, and all ten original screenshot SHA-256 hashes. The old
+three-person URL and its `.html` form return HTTP 404 without redirects and
+are absent from search. Credits has both direct Steam source links and no
+tables. The live FCS article matches the validated build exactly, with all
+30 original screenshot hashes verified.
 
 ## References
 
