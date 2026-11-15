@@ -1,0 +1,63 @@
+# Navigation and content structure
+
+The website is organized for modders rather than by the original export folders.
+Its sidebar uses this exact order:
+
+| Section      | Scope                                                               |
+| ------------ | ------------------------------------------------------------------- |
+| FCS          | Starter guide, in-depth FCS features, and reviewed add-on tools     |
+| World Editor | In-game editor workflows and related tools                          |
+| Dialogue     | Dialogue searches, conditions, effects, and conversation structures |
+| AI Packages  | AI-package structure and behavior workflows                         |
+| World States | World-state conditions, outcomes, and testing                       |
+| Races        | Creating and configuring a race                                     |
+| Characters   | Creating and configuring an individual character                    |
+| Faction      | Creating and configuring a faction                                  |
+| Town         | Creating and configuring towns in the FCS                           |
+| 3D Assets    | Modeling, textures, collision, and navigation meshes, not animation |
+| Animations   | Animation-specific workflows                                        |
+
+Section landing pages explain current coverage. AI Packages, World States,
+and Faction do not yet have dedicated imported guides. A planned topic is not
+a finished tutorial; do not invent game instructions to populate the menu.
+
+## Source locations and public URLs
+
+Section landing pages live under `content/<section>/index.md`. The original
+17 guides retain their existing `content/modding/...` paths and public URLs.
+Navigation grouping is deliberately independent of that legacy storage layout.
+
+`content/modding/index.md` is a complete directory of the available guides.
+Keep its links and section landing pages consistent with the navigation JSON.
+
+Maintainer pages belong in this Wiki. The retired website paths under
+`guides/` and the old `contributing` alias are no-index redirects, not searchable
+technical articles. `site/documentationRedirects.ts` emits those compatibility
+pages and preserves an incoming heading fragment.
+
+## Sidebar implementation
+
+`site/navigation.json` is the ordered section/guide map.
+`site/GuideNavigation.tsx` renders native details/summary controls and links
+using Quartz's path helper, so the repository subpath works on nested pages.
+
+Only published pages are eligible for navigation. The current guide's section
+opens automatically and its link has `aria-current="page"`.
+
+`site/navigation.inline.ts` collapses the outer menu on narrow screens, updates
+it when crossing the 800px breakpoint, and supports Escape to close the mobile
+menu. Section expansion itself uses native keyboard-accessible controls.
+
+The automatic file-tree Explorer is disabled. Upstream Quartz components remain
+unchanged; `quartz.ts` supplies the site-specific left layout.
+
+## Adding a guide
+
+1. Follow [[Writing Guides|Writing-Guides]] and keep the scope modder-facing.
+2. Keep existing slugs stable; give new files descriptive names.
+3. Add the published slug once to the relevant navigation entry.
+4. Link it from the section landing page and complete guide directory.
+5. Run the focused site checks and inspect desktop/mobile navigation.
+
+Do not silently reclassify animations as modeling, in-game editing as FCS town
+creation, or race creation as individual character creation.
