@@ -16,9 +16,10 @@ Its sidebar uses this exact order:
 | Town         | Creating and configuring towns in the FCS                           |
 | 3D Assets    | Modeling, textures, collision, and navigation meshes, not animation |
 | Animations   | Animation-specific workflows                                        |
+| reKenshi     | reKenshi setup, configuration, compatibility, and troubleshooting   |
 
 Section landing pages explain current coverage. AI Packages, World States,
-and Faction do not yet have dedicated imported guides. A planned topic is not
+Faction, and reKenshi do not yet have dedicated guides. A planned topic is not
 a finished tutorial; do not invent game instructions to populate the menu.
 
 ## Source locations and public URLs

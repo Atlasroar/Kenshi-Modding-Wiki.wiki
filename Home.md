@@ -9,9 +9,9 @@ is for modding guides aimed at Kenshi modders.
 Game guides do not belong in this Wiki. Website setup and contributor
 documentation do not belong among the public site's guides.
 
-> The public site currently serves the first 17-guide release. The eleven-section
-> sidebar and maintainer-content separation are prepared locally for the next
-> website release; publishing this Wiki does not deploy those website changes.
+> The public site contains 17 imported guides across twelve sections, ending
+> with Animations and reKenshi. Sections awaiting dedicated guides are explicitly
+> marked. Website-maintainer documentation lives here, outside site search.
 
 ## Start here
 
@@ -22,7 +22,7 @@ documentation do not belong among the public site's guides.
 - [[Configuration and JSON|Configuration-and-JSON]]: YAML, navigation JSON,
   package metadata, lockfile, and import ledger.
 - [[Navigation and content structure|Navigation-and-Content-Structure]]: the
-  eleven modding sections and stable guide URLs.
+  twelve modding sections and stable guide URLs.
 - [[Publishing and rollback|Publishing-and-Rollback]]: CI, Pages, and release recovery.
 
 ## Project records

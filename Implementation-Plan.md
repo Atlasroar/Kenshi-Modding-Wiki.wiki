@@ -400,31 +400,43 @@ The owner's latest direction supersedes the earlier on-site contributor hub:
   configuration, contribution guidelines, publishing, and technical decisions.
 - Maintainer pages are removed from website content/search; their old public
   URLs become no-index redirects to the corresponding Wiki pages.
-- The sidebar has eleven ordered sections: FCS, World Editor, Dialogue,
+- The sidebar has twelve ordered sections: FCS, World Editor, Dialogue,
   AI Packages, World States, Races, Characters, Faction, Town, 3D Assets,
-  and Animations. Section landing pages explain real coverage gaps.
+  Animations, and reKenshi. Section landing pages explain real coverage gaps.
 - All 17 original guide URLs, source fingerprints, credits, warnings,
   image markers, and out-of-batch reference notices remain intact.
 
 The earlier broad reference-library expansion milestone is no longer the next
-content goal. Expand reviewed modding-guide coverage within these eleven
+content goal. Expand reviewed modding-guide coverage within these twelve
 sections instead. Do not bulk-import the general game-reference collection or
 fill missing topics with invented instructions.
 
 `site/navigation.json` controls section order and membership;
 `site/GuideNavigation.tsx` renders accessible server-side navigation without
 changing upstream Quartz. Native details controls provide section expansion.
-Website changes remain a separate local review batch until a later release.
+Website changes follow the pull-request and GitHub Pages release workflow.
 
 The separated website passes type/format checks, its production build, and all
 eight generated-site checks. Browser review at 375px and 1440px in both themes
-confirmed the eleven sections, current-guide expansion, no horizontal overflow,
+confirmed the requested sections, current-guide expansion, no horizontal overflow,
 mobile menu toggling, Escape focus restoration, and breakpoint updates.
 All 46 image placeholders and eight unavailable-reference notices remain.
 
-The Wiki is published independently of Pages. This documentation describes the
-prepared sidebar and content separation; those website changes remain local
-and are not part of the currently deployed first release.
+### Guide-only website release with reKenshi
+
+The owner requested publication of the prepared website changes and a reKenshi
+section immediately after Animations. The resulting twelve-section layout was
+released through [PR #2](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/2)
+after its checks passed. The main release commit is
+`661087382cdd07355abd1232c4cd4c2bc63683b2`.
+
+The reKenshi landing page clearly marks its coverage as forthcoming; no new
+game instructions or unsupported installation advice were invented. Its position,
+active section, mobile behavior, and lack of horizontal overflow were checked at
+375px and 1440px in both themes. All eight generated-site checks passed.
+
+The public website now uses the guide-only layout, with retired maintainer URLs
+redirecting to this Wiki. The Wiki remains independently published.
 
 ## References
 

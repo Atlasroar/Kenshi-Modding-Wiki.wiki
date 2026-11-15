@@ -37,7 +37,7 @@ the slug of a published section landing page, and the guide slugs in that sectio
 ]
 ```
 
-This is a shape example, not a replacement for the complete eleven-section file.
+This is a shape example, not a replacement for the complete twelve-section file.
 Array order is sidebar order. Slugs omit file extensions and must refer to
 published pages. Existing guide slugs remain unchanged when their navigation
 group changes.
