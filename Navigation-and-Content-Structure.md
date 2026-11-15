@@ -52,13 +52,24 @@ menu. Section expansion itself uses native keyboard-accessible controls.
 The automatic file-tree Explorer is disabled. Upstream Quartz components remain
 unchanged; `quartz.ts` supplies the site-specific left layout.
 
+Credits is a standalone navigation link after the twelve modding sections,
+not another expandable topic. Its content is maintained in `content/credits.md`,
+and the link appears only when that page is published. Keep an entry there for
+every guide listed in the topic navigation, including original contributors
+and source references.
+
+External website links are centralized on Credits. `site/SiteFooter.tsx` keeps
+the footer internal and points to Credits for the source repository, website
+Wiki, and Quartz acknowledgement. The stock external-link footer is disabled.
+
 ## Adding a guide
 
 1. Follow [[Writing Guides|Writing-Guides]] and keep the scope modder-facing.
 2. Keep existing slugs stable; give new files descriptive names.
 3. Add the published slug once to the relevant navigation entry.
 4. Link it from the section landing page and complete guide directory.
-5. Run the focused site checks and inspect desktop/mobile navigation.
+5. Add its source and contributor entry to the standalone Credits page.
+6. Run the focused site checks and inspect desktop/mobile navigation.
 
 Do not silently reclassify animations as modeling, in-game editing as FCS town
 creation, or race creation as individual character creation.

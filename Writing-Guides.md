@@ -21,6 +21,34 @@ depends on it.
 Separate a confirmed result from a hypothesis. If a method is still being
 investigated, say so instead of presenting it as established behavior.
 
+## Adapt supplied guides
+
+Extract the practical information into focused pages in the relevant modding
+sections. Remove filler, repetition, and conversation that does not help the
+reader complete the task. Split distinct subjects into separate guides when
+that makes the information easier to use.
+
+Preserve important qualifications, exact settings, prerequisites, warnings,
+and the distinction between tested behavior and speculation. Do not invent
+missing steps or turn an uncertain claim into a confirmed instruction.
+Retain source links, credited contributors, and applicable source terms.
+
+External website links belong only on `content/credits.md`. Link to the relevant
+Credits section from a guide rather than sending its reader off-site. Preserve
+original source URLs there, including tools and related references, with their
+actual role clearly labeled.
+
+For Creative Commons material, record the precise license, original article,
+revision/history, and the changes made. Keep ShareAlike adaptations under the
+required license. Check image reuse rights separately: a wiki's text license
+does not automatically license its uploaded images.
+
+Every guide needs an entry in `content/credits.md`, the standalone website
+Credits page. Record each source and the actual contributor role: author,
+additional instructions, original images, or related reference. Keep local
+credits on the guide too. If the supplied material does not identify an author,
+state that instead of guessing or treating the submitter as its author.
+
 > [!WARNING]
 > Work on a separate test mod and keep a backup before editing a save.
 > Include the relevant load order and dependencies when they affect the result.
@@ -103,12 +131,15 @@ the article and request review. This flag is not an approval mechanism.
 
 Add the guide slug to the appropriate section in `site/navigation.json` and
 link it from that section's landing page and `content/modding/index.md`.
+Add or update its entry in `content/credits.md` in the same change.
 See [[Navigation and Content Structure|Navigation-and-Content-Structure]].
 
 ## Publication checklist
 
 - [ ] The author has approved publication, with the original source credited.
 - [ ] Text and media have appropriate reuse permissions.
+- [ ] The standalone Credits page lists this guide and its recorded sources
+      and contributors, without replacing the guide's own attribution.
 - [ ] Private notes, account details, and local filesystem links are absent.
 - [ ] Internal links and section anchors resolve; unavailable reference pages
       are explicitly marked.
