@@ -61,6 +61,7 @@ fallback. Generated-image tests fail if the required image output is missing.
 
 `site/navigation.json` is an ordered array. Each entry has a visible title,
 the slug of a published section landing page, and the guide slugs in that section.
+An optional `children` array contains entries of the same shape for nested projects.
 
 ```json
 [
@@ -68,6 +69,18 @@ the slug of a published section landing page, and the guide slugs in that sectio
     "title": "FCS",
     "slug": "fcs/index",
     "guides": ["modding/fcs/complete-guide"]
+  },
+  {
+    "title": "reKenshi & KenshiLib",
+    "slug": "rekenshi/index",
+    "guides": [],
+    "children": [
+      {
+        "title": "KenshiLib",
+        "slug": "rekenshi/kenshilib/index",
+        "guides": ["rekenshi/kenshilib/hooks"]
+      }
+    ]
   }
 ]
 ```
@@ -76,6 +89,8 @@ This is a shape example, not a replacement for the complete twelve-section file.
 Array order is sidebar order. Slugs omit file extensions and must refer to
 published pages. Existing guide slugs remain unchanged when their navigation
 group changes.
+The renderer opens the current guide's complete ancestor chain. Keep a landing
+page for each branch and list a guide in only one branch.
 
 See [[Navigation and Content Structure|Navigation-and-Content-Structure]] before
 changing membership. Guides should appear once in the sidebar.
@@ -95,6 +110,12 @@ settings, not credentials.
 `docs/modding-imports.json` records the original 17 source notes, their SHA-256
 fingerprints, canonical guide slugs, image locations, and out-of-batch references.
 Generated-site checks consume it, so it remains versioned alongside the code.
+
+The additive `projectGuides` record tracks the reKenshi/KenshiLib wiki revisions,
+nine source-page fingerprints and target slugs, the owner-supplied Steam guide,
+checked release/header references, and 26 original screenshots. Each image has
+its source, hash, dimensions, and consuming pages. It supplements, rather than
+replaces, the historical note and missing-image audit.
 
 Original source fingerprints must not be changed merely because website
 formatting or navigation changed. Restoring reviewed media requires updating

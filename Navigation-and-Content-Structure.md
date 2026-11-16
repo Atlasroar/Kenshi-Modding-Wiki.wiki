@@ -17,10 +17,10 @@ these topics in this exact order:
 | Town         | Creating and configuring towns in the FCS                           |
 | 3D Assets    | Modeling, textures, collision, and navigation meshes, not animation |
 | Animations   | Animation-specific workflows                                        |
-| reKenshi     | reKenshi setup, configuration, compatibility, and troubleshooting   |
+| reKenshi & KenshiLib | Nested player-setup, file/audio modding, and native-plugin references |
 
 Section landing pages explain current coverage. AI Packages, World States,
-Faction, and reKenshi do not yet have dedicated guides. A planned topic is not
+and Faction do not yet have dedicated guides. A planned topic is not
 a finished tutorial; do not invent game instructions to populate the menu.
 
 ## Source locations and public URLs
@@ -48,6 +48,12 @@ topic, guide, or Credits link has `aria-current="page"`. Category labels expand
 or collapse their guide lists on every screen size. Each list starts with an
 Overview link to its section landing page. The current category starts open;
 other categories start closed.
+
+Sections can contain recursive `children` using the same title, landing slug,
+and guide-list shape. The combined reKenshi & KenshiLib category contains
+separate reKenshi and KenshiLib branches. Each branch has its own Overview link.
+A deep guide opens every containing category, while sibling project branches
+remain closed. The selected page still has exactly one current link.
 
 The desktop sidebar stays visible without an outer dropdown. At 800px and
 below, a compact title bar provides a Navigation dropdown instead.

@@ -706,6 +706,48 @@ The live Giscus widget displays its comment form and GitHub sign-in without
 posting a test comment. System-font fallback during local social-image
 generation remains documented in [[Configuration and JSON|Configuration-and-JSON]].
 
+## Follow-up: nested reKenshi and KenshiLib guides
+
+The owner approved both project overviews and all seven nested wiki topic pages,
+and identified the supplied Steam guide as their own creation with permission
+to reuse the images. The Steam material is combined into reKenshi Overview;
+the existing `rekenshi/index` URL becomes the combined project landing page.
+The owner then requested a new PR, merge, and publication. Released through
+[PR #10](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/10), merge commit
+`e5d3475bb1dcec9d202e46559f7bb8dc962a591d`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43906392399)
+succeeded for that exact merge commit on 2026-11-16.
+
+The ordered navigation now accepts recursive child sections. The two project
+branches retain their own Overview links and independently collapsible topics.
+Every ancestor of the current guide starts open, without opening sibling
+branches or duplicating the current-page marker.
+
+Nine new guides and 26 unchanged original screenshots have been added, with
+source descriptions and backlinks on Credits. The additive `projectGuides`
+ledger records source revisions, fingerprints, checked release/header
+references, image hashes, dimensions, and consuming pages. Historical import
+and missing-image records remain unchanged. Version boundaries, incomplete
+audio/ABI documentation, privacy cautions, and the Wwise screenshot/text
+version discrepancy remain explicit; game workflows were not retested.
+
+`npm run check`, `npm run build`, `npm run test:site`, and `git diff --check`
+passed. The build emits 232 files from 39 Markdown inputs; all 17 site tests
+pass. Browser review at 375, 800, 801, and 1440px confirmed active ancestor
+chains, closed sibling branches, independent collapse, one current link,
+mobile link/outside/Escape dismissal, Escape focus restoration, reader mode,
+loaded overview screenshots, and no document overflow. Both light and dark
+themes were checked at 375px and 1440px.
+
+Live verification covered all nine new guides plus the homepage, project landing,
+complete directory, and Credits. Search contains the nine new pages, all 26 new
+screenshot hashes match their originals, all nine new social images are
+1200 by 630, and navigation opens only the selected ancestor chain. Production
+browser checks at 375px and 1440px confirmed nested navigation, one current
+link, graph rendering, mobile Escape dismissal/focus restoration, reader
+entry/exit, and no document overflow. The companion navigation and configuration
+documentation is maintained in this Wiki rather than on the guide website.
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)
