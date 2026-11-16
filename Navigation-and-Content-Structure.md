@@ -1,7 +1,8 @@
 # Navigation and content structure
 
 The website is organized for modders rather than by the original export folders.
-Its sidebar uses this exact order:
+Its desktop sidebar and mobile Navigation menu start with **Home** and **Discussions**, followed by
+these topics in this exact order:
 
 | Section      | Scope                                                               |
 | ------------ | ------------------------------------------------------------------- |
@@ -39,15 +40,22 @@ pages and preserves an incoming heading fragment.
 ## Sidebar implementation
 
 `site/navigation.json` is the ordered section/guide map.
-`site/GuideNavigation.tsx` renders native details/summary controls and links
+`site/GuideNavigation.tsx` renders native details/summary categories and links
 using Quartz's path helper, so the repository subpath works on nested pages.
 
-Only published pages are eligible for navigation. The current guide's section
-opens automatically and its link has `aria-current="page"`.
+Only published pages are eligible for topic navigation. The current Home,
+topic, guide, or Credits link has `aria-current="page"`. Category labels expand
+or collapse their guide lists on every screen size. Each list starts with an
+Overview link to its section landing page. The current category starts open;
+other categories start closed.
 
-`site/navigation.inline.ts` collapses the outer menu on narrow screens, updates
-it when crossing the 800px breakpoint, and supports Escape to close the mobile
-menu. Section expansion itself uses native keyboard-accessible controls.
+The desktop sidebar stays visible without an outer dropdown. At 800px and
+below, a compact title bar provides a Navigation dropdown instead.
+`site/navigation.inline.ts` switches this outer disclosure at the breakpoint,
+closes the mobile menu after link selection or outside clicks, and returns
+focus to its toggle when Escape closes it. Native disclosures support keyboard
+interaction without custom category handlers. The mobile panel scrolls within
+the viewport rather than pushing the article down.
 
 The automatic file-tree Explorer is disabled. Upstream Quartz components remain
 unchanged; `quartz.ts` supplies the site-specific left layout.
@@ -58,7 +66,9 @@ and the link appears only when that page is published. Keep an entry there for
 every guide listed in the topic navigation, including original contributors
 and source references.
 
-External website links are centralized on Credits. `site/SiteFooter.tsx` keeps
+External source links are centralized on Credits. The approved exceptions are
+the sidebar's direct GitHub Discussions link and the homepage contribution
+blurb's direct GitHub Wiki link. `site/SiteFooter.tsx` keeps
 the footer internal and points to Credits for the source repository, website
 Wiki, and Quartz acknowledgement. The stock external-link footer is disabled.
 

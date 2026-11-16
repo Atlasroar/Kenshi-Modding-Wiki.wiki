@@ -664,6 +664,48 @@ are absent from search. Credits has both direct Steam source links and no
 tables. The live FCS article matches the validated build exactly, with all
 30 original screenshot hashes verified.
 
+## Follow-up: wasteland theme, community features, and mobile navigation
+
+The owner approved the desktop and interactive mobile previews, then explicitly
+requested a new pull request, merge, and live publication. Released through
+[PR #9](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/9), merge commit
+`20da071cc29f81b52185b27494a45e01168f754c`. The
+[Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43895045901)
+succeeded for that exact merge commit on 2026-11-16.
+
+The homepage combines the supplied Kenshi note's factual overview and Kenshi
+Wiki homepage revision 75072 into original prose, with provenance and license
+links on Credits. The wasteland-manual theme uses parchment/rust and
+charcoal/olive palettes. Graph view appears at the upper right across normal,
+folder, tag, and 404 layouts, moving above the article on narrower screens.
+Reader mode hides sidebars while keeping an exit control available. Giscus uses
+the existing General category and strict pathname mapping; source pages generate
+1200 by 630 social-preview images.
+
+Desktop retains a sidebar, while screens up to 800px use a compact title-bar
+Navigation dropdown. Home and Discussions come first, followed by twelve
+independently collapsible categories and Credits. Each category retains an
+Overview link, and the current category starts open. The mobile menu closes
+after link selection or outside clicks; Escape restores focus to its toggle.
+The direct Discussions link and homepage contribution link to this Wiki are
+the only approved exceptions to the Credits-only external-source-link policy.
+
+`npm run check`, `npm run build`, `npm run test:site`, and `git diff --check`
+passed. All sixteen site tests pass; the local build emits 188 files from
+30 Markdown inputs. Browser review covered 320, 375, 800, 801, 1024, and 1440px,
+including light/dark mobile and desktop views, category toggles, breakpoint
+changes, reader entry/exit, and SPA navigation. No game instructions were
+independently retested.
+
+Live verification confirmed the new homepage and contribution link, navigation
+and graph on normal/folder/tag/404 pages, generated social-image dimensions, and
+all forty existing FCS/dialogue screenshot hashes. Production browser checks at
+375px and 1440px confirmed graph rendering, mobile dropdown and category
+behavior, Escape focus restoration, reader entry/exit, and no document overflow.
+The live Giscus widget displays its comment form and GitHub sign-in without
+posting a test comment. System-font fallback during local social-image
+generation remains documented in [[Configuration and JSON|Configuration-and-JSON]].
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)

@@ -22,6 +22,41 @@ Quartz 5 project.
 `quartz.ts` loads the YAML configuration, installs the documentation redirects,
 and overrides the left sidebar with the site-specific navigation component.
 
+## Reading and community features
+
+The wasteland-manual theme enables these installed Quartz plugins in
+`quartz.config.yaml`:
+
+- `@quartz-community/graph`: first in the right sidebar, above the table of
+  contents. The compact graph shows direct page connections without tag nodes;
+  its expand button opens the full graph. At widths of 1200px and below it moves
+  into a right-aligned header row above the article. Folder, tag, and 404 pages
+  retain the graph. Its renderer loads third-party graph libraries from a CDN.
+- `@quartz-community/reader-mode`: a button above the article. Site CSS hides
+  both sidebars and centers a wider reading panel. The exit button stays visible.
+- `@quartz-community/comments`: Giscus below non-index pages, using the existing
+  General discussion category. Home and Credits explicitly disable comments.
+  Public repository ID `R_kgDOVvcLwA` and category ID
+  `DIC_kwDOVvcLwM4DLMsQ` are identifiers, not credentials.
+- `@quartz-community/og-image`: generates 1200 by 630 WebP social images for
+  source pages and adds absolute production image URLs to social metadata.
+
+Giscus requires its GitHub app installed for this public repository, with
+Discussions enabled. The owner confirmed installation; the local widget was
+verified to show its comment form without posting a test comment. Visitors
+authorize Giscus with GitHub to post. Moderate comments in the repository's
+Discussions; new page discussions appear when the first comment/reaction is
+submitted. Pathname mapping with strict matching keeps preview and production
+hostnames from creating separate mappings. Do not change the path or category
+mapping casually after comments exist.
+
+The light/dark Giscus styles are explicitly served by `giscus.app/themes`.
+Graph rendering and comments need network access; the guide text does not.
+Social images are built on the server, not by a client-side image service.
+The installed OG plugin tries Google Fonts then available system fonts; because
+the site uses local/system font names, the local preview uses its system-font
+fallback. Generated-image tests fail if the required image output is missing.
+
 ## Navigation JSON
 
 `site/navigation.json` is an ordered array. Each entry has a visible title,

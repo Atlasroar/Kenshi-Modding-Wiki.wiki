@@ -12,8 +12,11 @@ Start from the existing field-manual theme and make one focused change at a time
 | `content/`                  | Modding guide structure, callouts, tables, and opt-in classes |
 
 The sidebar is rendered by `site/GuideNavigation.tsx`, with its section/guide
-mapping in `site/navigation.json` and mobile behavior in
-`site/navigation.inline.ts`. `quartz.ts` installs that site-specific layout.
+mapping in `site/navigation.json`. Desktop uses a permanent sidebar; at 800px
+and below a title-bar Navigation dropdown replaces it. Categories collapse
+independently in both layouts, with the current category initially expanded.
+`site/navigation.inline.ts` handles mobile menu lifecycle and breakpoint changes.
+`quartz.ts` installs that site-specific layout.
 See [[Navigation and Content Structure|Navigation-and-Content-Structure]].
 
 `custom.scss` supports SCSS nesting and is the normal place for theme work.
@@ -24,6 +27,22 @@ Do not paste an entire Obsidian theme or application-only selectors into the
 website. Adapt useful ideas with appropriate permission and attribution.
 
 ## Use the existing colors
+
+The website uses a wasteland-manual palette: parchment/rust in
+light mode and charcoal/olive with warm accents in dark mode. Georgia headings
+and system body fonts avoid client-side font downloads. A quiet radial
+background replaces the older grid lines. The homepage's `.wasteland-hero` and
+`.field-facts` styles are scoped to `.kenshi-home`; they must not restyle guide
+content.
+
+The graph panel uses the same article-surface and border variables. Its right
+sidebar placement is used on wide screens. At widths of 1200px and below,
+the graph moves to a right-aligned header row above the article instead of
+Quartz's default below-article placement. The default frame is also used for
+the 404 page so navigation and graph remain available there.
+Reader-mode CSS uses `:root[reader-mode="on"]`
+to hide the sidebars and center the article, while leaving its exit control
+outside the hidden regions. Keep that control keyboard-accessible.
 
 The configuration defines matching light/dark values. Prefer their CSS variables
 to hardcoded colors so a component remains readable in both themes.
