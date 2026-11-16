@@ -24,8 +24,9 @@ and overrides the left sidebar with the site-specific navigation component.
 
 ## Reading and community features
 
-The wasteland-manual theme enables these installed Quartz plugins in
-`quartz.config.yaml`:
+The wasteland-manual theme uses these installed Quartz components. Most are
+enabled in `quartz.config.yaml`; guide comments use the site-specific layout
+wrapper described below.
 
 - `@quartz-community/graph`: first in the right sidebar, above the table of
   contents. The compact graph shows direct page connections without tag nodes;
@@ -34,10 +35,14 @@ The wasteland-manual theme enables these installed Quartz plugins in
   retain the graph. Its renderer loads third-party graph libraries from a CDN.
 - `@quartz-community/reader-mode`: a button above the article. Site CSS hides
   both sidebars and centers a wider reading panel. The exit button stays visible.
-- `@quartz-community/comments`: Giscus below non-index pages, using the existing
-  General discussion category. Home and Credits explicitly disable comments.
-  Public repository ID `R_kgDOVvcLwA` and category ID
-  `DIC_kwDOVvcLwM4DLMsQ` are identifiers, not credentials.
+- `@quartz-community/comments`: reused by `site/GuideComments.tsx`, placed after
+  guide pages by `quartz.ts`. Each top-level navigation section supplies its
+  numbered category name and ID in `site/navigation.json`. Nested project pages
+  inherit their top-level section's category. Home, Credits, the complete guide
+  directory, generated tag pages, and other pages outside guide sections do not
+  get a comment widget. Section landing pages do; `comments: false` still opts
+  an individual guide out.
+  Public repository ID `R_kgDOVvcLwA` and category IDs are not credentials.
 - `@quartz-community/og-image`: generates 1200 by 630 WebP social images for
   source pages and adds absolute production image URLs to social metadata.
 
@@ -49,6 +54,17 @@ Discussions; new page discussions appear when the first comment/reaction is
 submitted. Pathname mapping with strict matching keeps preview and production
 hostnames from creating separate mappings. Do not change the path or category
 mapping casually after comments exist.
+
+The owner created twelve numbered, open-ended categories under the repository's
+**Websites discussions** section, from **1 - FCS** through
+**12 - reKenshi & KenshiLib**. Category selection follows navigation membership,
+not the physical Markdown folder: for example, the town-ownership guide belongs
+to **9 - Town** even though its file lives under `modding/save-editing`.
+Each page still uses its own pathname-based thread, not one shared topic thread.
+The removed General category is no longer configured, and no existing threads
+were present when this mapping was prepared. Do not silently route an unmapped
+page into Announcements or another guide section. Shared Giscus settings and
+the upstream script reuse live in `site/GuideComments.tsx`.
 
 The light/dark Giscus styles are explicitly served by `giscus.app/themes`.
 Graph rendering and comments need network access; the guide text does not.
@@ -62,18 +78,22 @@ fallback. Generated-image tests fail if the required image output is missing.
 `site/navigation.json` is an ordered array. Each entry has a visible title,
 the slug of a published section landing page, and the guide slugs in that section.
 An optional `children` array contains entries of the same shape for nested projects.
+Each top-level entry also needs its GitHub `discussion` name and category ID;
+child entries inherit that category instead of declaring separate mappings.
 
 ```json
 [
   {
     "title": "FCS",
     "slug": "fcs/index",
-    "guides": ["modding/fcs/complete-guide"]
+    "guides": ["modding/fcs/complete-guide"],
+    "discussion": { "name": "1 - FCS", "id": "DIC_kwDOVvcLwM4DLRZz" }
   },
   {
     "title": "reKenshi & KenshiLib",
     "slug": "rekenshi/index",
     "guides": [],
+    "discussion": { "name": "12 - reKenshi & KenshiLib", "id": "DIC_kwDOVvcLwM4DLRcI" },
     "children": [
       {
         "title": "KenshiLib",

@@ -748,6 +748,45 @@ link, graph rendering, mobile Escape dismissal/focus restoration, reader
 entry/exit, and no document overflow. The companion navigation and configuration
 documentation is maintained in this Wiki rather than on the guide website.
 
+## Follow-up: contribution forms and section-linked discussions
+
+The owner requested dedicated forms for site errors, page submissions, media
+submissions, and corrections, with other relevant requests covered as needed.
+Five forms now cover those topics plus feature/maintenance improvements.
+The chooser links to Discussions and contribution guidance, and blank issues
+remain available. Forms distinguish guide content from technical Wiki content
+and request public-safe diagnostics and appropriate source/reuse evidence.
+
+The owner created twelve numbered open-ended categories under **Websites
+discussions**. `site/navigation.json` records their exact names and IDs.
+`site/GuideComments.tsx` reuses the installed Giscus component, assigning each
+guide and overview to its top-level navigation category. Nested reKenshi and
+KenshiLib pages inherit category 12. Strict pathname mapping preserves one
+thread per page; no directory-prefix guessing or arbitrary fallback category
+is used. The deleted General category is no longer configured. There were no
+existing threads when routing was prepared; no migration or test posts occurred.
+
+The owner explicitly approved a new pull request, merge, and publication.
+Released through [PR #11](https://github.com/Atlasroar/Kenshi-Modding-Wiki/pull/11),
+merge commit `64ec377c7961a45cf080f4a24decc253a0066650`.
+The [Pages deployment](https://github.com/Atlasroar/Kenshi-Modding-Wiki/actions/runs/43912634584)
+succeeded for that exact merge commit on 2026-11-16.
+
+`npm run check`, `npm run build`, `npm run test:site`, and `git diff --check`
+passed; all 18 site tests pass. Additional validation checked the five YAML
+forms, chooser settings, and twelve live category names/IDs. Local browser
+review covered comments at 375px and 1440px in light/dark themes without
+overflow, and SPA switches retained one widget with the right category and term.
+
+Live verification checked all 36 mapped guides/overviews across the twelve
+categories and confirmed no fallback widget on Home, Credits, the complete
+directory, or 404. GitHub's main-branch file hashes match all five form files
+and chooser configuration; viewing the issue chooser itself requires signing
+into GitHub. Production Giscus forms load for Town, Dialogue, and KenshiLib,
+with page-specific terms and correct category IDs after navigation. No test
+issues, comments, reactions, or threads were submitted. Page discussions are
+created on the first comment rather than prepopulated.
+
 ## References
 
 - [Quartz v5.1.0 source](https://github.com/jackyzha0/quartz/tree/v5.1.0)

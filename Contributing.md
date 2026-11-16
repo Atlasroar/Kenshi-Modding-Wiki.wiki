@@ -5,8 +5,12 @@ make the site easier to read. Small, focused pull requests are welcome.
 
 ## Choose a starting point
 
-- Report a correction or suggest an improvement using the repository's issue
-  form. Include the page URL and enough context to reproduce the problem.
+- Choose the appropriate [issue form](https://github.com/Atlasroar/Kenshi-Modding-Wiki/issues/new/choose):
+  Site error, New page submission or request, Media submission, Correction,
+  or Feature or site improvement. Include the affected page and relevant
+  evidence. Drafts and media need source and reuse-rights information.
+- Use [Discussions](https://github.com/Atlasroar/Kenshi-Modding-Wiki/discussions)
+  for general modding questions. Blank issues remain available when no form fits.
 - Follow [[Writing Guides|Writing-Guides]] for a new article,
   including its copyable starter.
 - Follow [[CSS and Theme|CSS-and-Theme]] for visual changes.

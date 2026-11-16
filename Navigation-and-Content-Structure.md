@@ -55,6 +55,14 @@ separate reKenshi and KenshiLib branches. Each branch has its own Overview link.
 A deep guide opens every containing category, while sibling project branches
 remain closed. The selected page still has exactly one current link.
 
+Top-level entries also carry the numbered GitHub discussion category name and ID.
+`site/GuideComments.tsx` reuses the upstream Giscus component with that category
+for every descendant guide and overview. Each page keeps its own strict
+pathname-based thread; categories group those threads, not combine them.
+Navigation membership is authoritative, even for legacy files whose directory
+does not match their displayed section. General directory/tag/404 pages have no
+arbitrary fallback channel, and `comments: false` remains supported.
+
 The desktop sidebar stays visible without an outer dropdown. At 800px and
 below, a compact title bar provides a Navigation dropdown instead.
 `site/navigation.inline.ts` switches this outer disclosure at the breakpoint,
